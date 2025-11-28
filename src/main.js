@@ -6,4 +6,5 @@ import "normalize.css"
 import "./assets/css/index.css"
 import pinia from './stores'
 import router from './router'
+
 createApp(App).use(router).use(pinia).mount('#app')

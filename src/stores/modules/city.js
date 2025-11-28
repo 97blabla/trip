@@ -1,10 +1,16 @@
 import { defineStore } from "pinia";
-export const useCityStroe = defineStore("city", {
+import { getCityAll } from "@/services/modules/city";
+const useCityStore = defineStore("city", {
     state: () => ({
-        cities:[]
+        allCities: {},
+        //设置一个默认值
+        currentCity: { cityName: "上海" }
     }),
-    actions:{
-
+    actions: {
+        async fetchAllCitiesData() {
+            const res = await getCityAll()
+            this.allCities = res.data
+        }
     }
 })
-
+export default useCityStore

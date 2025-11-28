@@ -4,51 +4,30 @@
         <div class="banner">
             <img src="@/assets/img/home/banner.webp" alt="">
         </div>
-        <div class="location">
-            <div class="city">广州</div>
-            <div class="position">
-                <span class="text">我的位置</span>
-                <img src="@/assets/img/home/icon_location.png" alt="">
-            </div>
-        </div>
-
-
+        <homeSearchBox></homeSearchBox>
     </div>
 </template>
+
 <script setup>
-import { ref } from 'vue'
 import homeNavBar from '../home/cpns/home-nav-bar.vue';
+import homeSearchBox from './cpns/home-search-box.vue';
+import useHomeStore from '@/stores/modules/home';
+//发送网络请求
+//1、热门建议 这里直接发出网络请求
+const homeStore=useHomeStore()
+homeStore.fetchAllHotSuggestsData()
+
+
+
 </script>
 <style lang="less" scoped>
 .banner{
     img{
         width: 100%;
+        height: 200px;
     }
 }
-.location{
-    display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 30px;
-    .city{
-        flex: 1;
-    }
-    .position{
-        width:80px;
-        display: flex;
-        align-items: center;
-        .text{
-            position: relative;
-            top: 2px;
-            font-size: 14px;
-        }
-        img{
-            margin-left: 5px;
-            width: 18px;
-            height: 18px;
-        }
-    }
-}
+
 
 </style>
 

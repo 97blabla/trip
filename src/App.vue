@@ -1,11 +1,15 @@
 <template>
 <div class="app">
     <router-view></router-view>
-    <TabBar></TabBar>
+    <!-- <TabBar v-if="!route.meta.hideTabBar"></TabBar> -->
+    <TabBar ></TabBar>
+
 </div>
 </template>
 <script setup>
 import TabBar from '@/components/tab-bar/tab-bar02.vue'
+import { useRoute } from 'vue-router';
+const route=useRoute()
 
 </script>
 
